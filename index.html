@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Abhinav (Chiloo) | Special Celebration</title>
+  <meta name="description" content="A magical 4-page birthday celebration interactive website for Abhinav (Chiloo)!">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <audio id="page-music-1" loop preload="auto">
+    <source src="assets/audio/first-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="page-music-2" loop preload="auto">
+    <source src="assets/audio/Happy Birthday _ Disco Singh _ Diljit Dosanjh _ Surveen Chawla _ Latest Punjabi Songs 2024.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Background Particle Canvas (Stars & Floating Hearts) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Sound / Music Floating Toggle -->
+  <div class="audio-control-bar">
+    <button id="music-toggle-btn" class="audio-btn" title="Toggle Birthday Music">
+      <i data-lucide="music"></i>
+      <span class="music-label">Birthday Track</span>
+    </button>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo-area">
+        <a href="#page-1" class="logo-btn" data-target="1">
+          <div class="logo-icon">
+            <span>A</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Page Indicator Tabs (Laptop / Desktop Navigation) -->
+      <nav class="desktop-nav">
+        <button class="nav-link active" data-target="1">
+          <i data-lucide="home"></i> Home
+        </button>
+        <button class="nav-link" data-target="2">
+          <i data-lucide="flag"></i> Banner
+        </button>
+        <button class="nav-link" data-target="3">
+          <i data-lucide="heart"></i> Wishes
+        </button>
+        <button class="nav-link" data-target="4">
+          <i data-lucide="gift"></i> Surprise
+        </button>
+      </nav>
+
+      <!-- Action Buttons (Search & Mobile Menu) -->
+      <div class="nav-actions">
+        <button id="search-trigger" class="icon-btn" title="Search">
+          <i data-lucide="search"></i>
+        </button>
+        <button id="menu-trigger" class="icon-btn mobile-only" title="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="drawer-header">
+      <div class="logo-icon small"><span>A</span></div>
+      <button id="drawer-close" class="icon-btn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-links">
+      <button class="drawer-link active" data-target="1"><i data-lucide="home"></i> Page 1 (Home)</button>
+      <button class="drawer-link" data-target="2"><i data-lucide="flag"></i> Page 2 (Banner)</button>
+      <button class="drawer-link" data-target="3"><i data-lucide="heart"></i> Page 3 (Wishes)</button>
+      <button class="drawer-link" data-target="4"><i data-lucide="gift"></i> Page 4 (Surprise)</button>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-backdrop hidden">
+    <div class="search-card glass-panel">
+      <div class="search-input-wrap">
+        <i data-lucide="search"></i>
+        <input type="text" id="search-input" placeholder="Search wishes, photos, or features...">
+        <button id="search-close" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- Main Viewport Container (Page Screens) -->
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-1" class="page-section active">
+      <div class="page-badge">Page 1 (Home)</div>
+      
+      <!-- Floating Glowing Hearts (CSS 3D Elements) -->
+      <div class="floating-heart-element h1"></div>
+      <div class="floating-heart-element h2"></div>
+      <div class="floating-heart-element h3"></div>
+      <div class="floating-heart-element h4"></div>
+
+      <div class="home-content-container">
+        <h1 class="hero-title">
+          Happy Birthday<br>
+          <span class="highlight-name">Abhinav (Chiloo)</span>
+        </h1>
+        <p class="hero-subtitle">Wait a surprise is waiting for u</p>
+
+        <div class="cta-wrapper">
+          <button id="btn-chuwo" class="glow-pill-btn">
+            <span>Chuwo Na Mughaye</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: BANNER -->
+    <section id="page-2" class="page-section">
+      <div class="page-badge">Page 2 (Banner)</div>
+
+      <div class="banner-stage">
+        <!-- Spotlight Fixtures -->
+        <div class="spotlights-row">
+          <div class="spotlight-lamp spotlight-1">
+            <div class="lamp-head"></div>
+            <div class="light-cone"></div>
+          </div>
+          <div class="spotlight-lamp spotlight-2">
+            <div class="lamp-head"></div>
+            <div class="light-cone"></div>
+          </div>
+          <div class="spotlight-lamp spotlight-3">
+            <div class="lamp-head"></div>
+            <div class="light-cone"></div>
+          </div>
+        </div>
+
+        <!-- Grand 3D Billboard -->
+        <div class="billboard-frame">
+          <div class="billboard-outer-border">
+            <div class="billboard-canvas">
+              
+              <!-- Left Balloons -->
+              <div class="balloon-group balloon-left">
+                <div class="balloon gold float-1"></div>
+                <div class="balloon purple float-2"></div>
+                <div class="balloon pink float-3"></div>
+              </div>
+
+              <!-- Main Banner Text -->
+              <div class="billboard-text-wrap">
+                <h2 class="billboard-title text-line-1">HAPPY</h2>
+                <h2 class="billboard-title text-line-2">BIRTHDAY</h2>
+                <h2 class="billboard-title text-line-3">CHILOO!</h2>
+              </div>
+
+              <!-- Right Balloons -->
+              <div class="balloon-group balloon-right">
+                <div class="balloon purple float-3"></div>
+                <div class="balloon pink float-1"></div>
+                <div class="balloon gold float-2"></div>
+              </div>
+
+              <!-- Confetti Poppers at Base -->
+              <div class="popper popper-left">🎉</div>
+              <div class="popper popper-right">🎉</div>
+
+              <!-- Sparkles -->
+              <div class="billboard-sparkle sp-1">✦</div>
+              <div class="billboard-sparkle sp-2">✦</div>
+              <div class="billboard-sparkle sp-3">✦</div>
+              <div class="billboard-sparkle sp-4">✦</div>
+            </div>
+          </div>
+
+          <!-- Dual Support Posts -->
+          <div class="billboard-posts">
+            <div class="post post-left"></div>
+            <div class="post post-right"></div>
+            <div class="post post-center"></div>
+          </div>
+        </div>
+
+        <!-- Banner Interactive Toolbar -->
+        <div class="banner-controls">
+          <button id="toggle-spotlights" class="banner-action-btn">
+            <i data-lucide="zap"></i> Toggle Spotlights
+          </button>
+          <button id="btn-next-wishes" class="glow-pill-btn secondary">
+            <span>Go to Wishes <i data-lucide="arrow-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: WISHES -->
+    <section id="page-3" class="page-section">
+      <div class="page-badge">Page 3 (Wishes)</div>
+
+      <div class="wishes-card-wrapper">
+        <div class="glass-card wishes-glass-panel">
+          
+          <!-- Top Sparkle Icon -->
+          <div class="glass-sparkle">✦</div>
+
+          <h2 class="wishes-title">A Few Wishes for You, Chiloo</h2>
+
+          <div class="wishes-grid">
+            <div class="wishes-message-column">
+              <div class="message-badge">From My Side</div>
+              <p class="wishes-long-message">
+                Happy Birthday, Chiloo! Today is all about celebrating the wonderful person you are — kind, funny, full of life, and someone who brings positivity into every room you enter. I am so grateful for your presence, your smile, your support, and the memories we have shared together. May this new year bring you happiness that never fades, success that keeps growing, health that keeps you strong, and love that surrounds you in every chapter of life. Keep shining, keep dreaming, and keep being the amazing soul that you are. I wish you a year full of laughter, peace, adventures, and beautiful moments that stay with you forever. You truly deserve all the goodness in the world, and I hope this birthday marks the beginning of an even brighter and happier journey for you. Happy Birthday, dear Chiloo — may your life be filled with joy, purpose, and endless blessings.
+              </p>
+            </div>
+
+            <!-- Right Side: 2x2 Glowing Photo Grid -->
+            <div class="photo-grid-column">
+              <div class="photo-card-item neon-pink-frame" data-img-src="assets/748330798_18421236532196562_9192989439167622181_n.jpg" data-caption="Chiloo Birthday Memory 1">
+                <div class="photo-inner">
+                  <img src="assets/748330798_18421236532196562_9192989439167622181_n.jpg" alt="Chiloo Memory 1">
+                  <div class="photo-overlay"><i data-lucide="maximize-2"></i></div>
+                </div>
+              </div>
+
+              <div class="photo-card-item neon-gold-frame" data-img-src="assets/SaveInta.com_682118802_18407692600196562_4029571517302685623_n.jpg" data-caption="Chiloo Birthday Memory 2">
+                <div class="photo-inner">
+                  <img src="assets/SaveInta.com_682118802_18407692600196562_4029571517302685623_n.jpg" alt="Chiloo Memory 2">
+                  <div class="photo-overlay"><i data-lucide="maximize-2"></i></div>
+                </div>
+              </div>
+
+              <div class="photo-card-item neon-purple-frame" data-img-src="assets/SaveInta.com_683441551_18408891070196562_6566763332352993516_n.jpg" data-caption="Chiloo Birthday Memory 3">
+                <div class="photo-inner">
+                  <img src="assets/SaveInta.com_683441551_18408891070196562_6566763332352993516_n.jpg" alt="Chiloo Memory 3">
+                  <div class="photo-overlay"><i data-lucide="maximize-2"></i></div>
+                </div>
+              </div>
+
+              <div class="photo-card-item neon-gold-frame" data-img-src="assets/SaveInta.com_684683493_18409365511196562_4770850790953455586_n.jpg" data-caption="Chiloo Birthday Memory 4">
+                <div class="photo-inner">
+                  <img src="assets/SaveInta.com_684683493_18409365511196562_4770850790953455586_n.jpg" alt="Chiloo Memory 4">
+                  <div class="photo-overlay"><i data-lucide="maximize-2"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SURPRISE -->
+    <section id="page-4" class="page-section">
+      <div class="page-badge">Page 4 (Surprise)</div>
+
+      <div class="surprise-container">
+        
+        <!-- Interactive 3D Gift Box & Cake -->
+        <div class="gift-cake-stage">
+          
+          <!-- Radiating Light Rays behind Cake -->
+          <div id="light-rays" class="light-rays-bg"></div>
+
+          <!-- Floating Confetti & Hearts -->
+          <div class="gift-box-wrapper">
+            
+            <!-- Open Lid of Box -->
+            <div class="gift-lid">
+              <div class="lid-ribbon"></div>
+            </div>
+
+            <!-- Emerged Birthday Cake -->
+            <div class="birthday-cake-container">
+              <!-- Golden "30" Candle Topper -->
+              <div class="cake-topper-30">
+                <div class="digit digit-3">3<span class="flame" id="flame-1"></span></div>
+                <div class="digit digit-0">0<span class="flame" id="flame-2"></span></div>
+              </div>
+
+              <!-- Cake Tier Top -->
+              <div class="cake-tier tier-top">
+                <div class="icing-drips"></div>
+                <div class="candle-row">
+                  <div class="mini-candle"><span class="flame"></span></div>
+                  <div class="mini-candle"><span class="flame"></span></div>
+                  <div class="mini-candle"><span class="flame"></span></div>
+                </div>
+              </div>
+
+              <!-- Cake Tier Main -->
+              <div class="cake-tier tier-main">
+                <div class="icing-decor"></div>
+                <div class="cake-text">Happy Birthday<br>Chiloo</div>
+              </div>
+
+              <!-- Cake Plate Base -->
+              <div class="cake-plate"></div>
+            </div>
+
+            <!-- Main Gift Box Base -->
+            <div class="gift-box-base">
+              <div class="box-ribbon-v"></div>
+              <div class="box-ribbon-h"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Microphone Status Indicator -->
+        <div id="mic-status" class="mic-status-hint">
+          <i data-lucide="mic"></i> Blow into your microphone or tap the button below!
+        </div>
+
+        <!-- Action Button: "Blow It" -->
+        <div class="blow-action-wrap">
+          <button id="btn-blow" class="glow-pill-btn blow-btn">
+            <span>Blow It</span>
+          </button>
+        </div>
+
+        <!-- Revealed Birthday Message Card (Hidden initially until blown) -->
+        <div id="surprise-card" class="surprise-card-modal hidden">
+          <div class="card-inner glass-panel">
+            <button id="close-card" class="icon-btn close-card-btn"><i data-lucide="x"></i></button>
+            <div class="card-header-icon">🎁🎂🎉</div>
+            <h2 class="card-title">Happy 30th Birthday, Chiloo!</h2>
+            <div class="card-body-text">
+              <p>To the most incredible person, friend, and inspiration — may your day be overflowing with love, endless joy, laughter, and monumental success!</p>
+              <p>You make every room brighter and every adventure unforgettable. Here's to a sensational year ahead!</p>
+            </div>
+            <div class="card-signature">With lots of love & warm wishes ❤️</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Wish Addition Modal -->
+  <div id="wish-modal" class="modal-backdrop hidden">
+    <div class="wish-form-card glass-panel">
+      <div class="modal-header">
+        <h3>Add Your Wish for Chiloo</h3>
+        <button id="close-wish-modal" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="wish-form">
+        <div class="form-group">
+          <label for="wisher-name-input">Your Name</label>
+          <input type="text" id="wisher-name-input" placeholder="e.g. Aniket, Sneha" required>
+        </div>
+        <div class="form-group">
+          <label for="wisher-msg-input">Your Wish / Message</label>
+          <textarea id="wisher-msg-input" rows="3" placeholder="Write a warm birthday wish for Chiloo..." required></textarea>
+        </div>
+        <button type="submit" class="glow-pill-btn full-width">
+          <span>Submit Wish</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden">
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="icon-btn lightbox-close-btn"><i data-lucide="x"></i></button>
+      <img id="lightbox-img" src="" alt="Memory Zoom">
+      <div id="lightbox-caption" class="lightbox-caption-text"></div>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
